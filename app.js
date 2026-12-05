@@ -36,6 +36,7 @@ const sum=()=>cart.reduce((a,r)=>a+unitPrice(r)*r.qty,0);
 const count=()=>cart.reduce((a,r)=>a+r.qty,0);
 function spec(product){
  const labels=product.variants.map(variant=>variant[0]);
+ if(labels.length===0)return "";
  const sized=labels.every(label=>/^\d+ (шт\.|мл|г)$/.test(label));
  const unit=labels[0].split(" ")[1];
  if(labels.length>1 && sized && labels.every(label=>label.endsWith(" "+unit))){
@@ -47,74 +48,80 @@ function canAddDirectly(product){
  return product.variants.length===1 && !details[product.id]?.extras?.length;
 }
 const illustrations = {
+ "chocolate-shake": "glass/chocolate-shake",
+ "banana-shake": "glass/banana-shake",
+ "sea-buckthorn-tea": "glass/sea-buckthorn-tea",
+ corndogs: "glass/corndogs",
  signature: "burger",
  "egg-burger": "eggburger",
  strips: "strips",
  fries: "fries",
  wedges: "wedges",
  "egg-toast": "eggtoast",
- "americano": "americano",
- "bacon-dog": "bacon-dog",
- "banana-raf": "banana-raf",
- "cappuccino": "cappuccino",
- "chicken-toast": "chicken-toast",
- "citrus-joy": "citrus-joy",
- "classic-shake": "classic-shake",
- "classic-tea-bag": "classic-tea-bag",
- "corn-dog": "corn-dog",
- "danish": "danish",
- "espresso": "espresso",
- "flat": "flat",
- "fruit-tea-bag": "fruit-tea-bag",
- "ham-toast": "ham-toast",
- "honeymoon": "honeymoon",
- "irish-latte": "irish-latte",
- "irish-tea": "irish-tea",
- "latte": "latte",
- "lavender-raf": "lavender-raf",
- "lemon-burst": "lemon-burst",
- "melon-tea": "melon-tea",
- "mojito-boy": "mojito-boy",
- "mulled-tea": "mulled-tea",
- "omelet-toast": "omelet-toast",
- "peanut-toast": "peanut-toast",
- "pomegranate-flat": "pomegranate-flat",
- "raf": "raf",
- "raspberry-cappuccino": "raspberry-cappuccino",
- "raspberry-ginger-tea": "raspberry-ginger-tea",
- "strawberry-delight": "strawberry-delight",
- "strawberry-shake": "strawberry-shake",
- "strawberry-tea": "strawberry-tea",
- "sunny-shirley": "sunny-shirley",
- "tropical-cocktail": "tropical-cocktail",
- "watermelon-burst": "watermelon-burst"
+ "americano": "glass/americano",
+ "bacon-dog": "illustrations/bacon-dog",
+ "banana-raf": "glass/banana-raf",
+ "cappuccino": "glass/cappuccino",
+ "chicken-toast": "illustrations/chicken-toast",
+ "citrus-joy": "glass/citrus-joy",
+ "classic-shake": "illustrations/classic-shake",
+ "classic-tea-bag": "glass/classic-tea-bag",
+ "corn-dog": "illustrations/corn-dog",
+ "danish": "illustrations/danish",
+ "espresso": "glass/espresso",
+ "flat": "glass/flat",
+ "fruit-tea-bag": "glass/fruit-tea-bag",
+ "ham-toast": "illustrations/ham-toast",
+ "honeymoon": "glass/honeymoon",
+ "irish-latte": "glass/irish-latte",
+ "irish-tea": "glass/irish-tea",
+ "latte": "glass/latte",
+ "lavender-raf": "glass/lavender-raf",
+ "lemon-burst": "glass/lemon-burst",
+ "melon-tea": "glass/melon-tea",
+ "mojito-boy": "glass/mojito-boy",
+ "mulled-tea": "glass/mulled-tea",
+ "omelet-toast": "illustrations/omelet-toast",
+ "peanut-toast": "illustrations/peanut-toast",
+ "pomegranate-flat": "glass/pomegranate-flat",
+ "raf": "glass/raf",
+ "raspberry-cappuccino": "glass/raspberry-cappuccino",
+ "raspberry-ginger-tea": "glass/raspberry-ginger-tea",
+ "strawberry-delight": "glass/strawberry-delight",
+ "strawberry-shake": "illustrations/strawberry-shake",
+ "strawberry-tea": "glass/strawberry-tea",
+ "sunny-shirley": "glass/sunny-shirley",
+ "tropical-cocktail": "glass/tropical-cocktail",
+ "watermelon-burst": "glass/watermelon-burst"
 };
 function productVisual(product, className){
  const illustration = illustrations[product.id];
- const file = product.image ? ""+product.image : illustration;
+ const file = product.image ? "menu/"+product.image : illustration;
  if(!file){
   return '<span class="'+className+' product-placeholder">'+icon(product.icon)+'<span>Фото нет</span></span>';
  }
  const badge = illustration && !product.image && className!=="cart-thumb"
   ? '<span class="illustration-tag">Иллюстрация</span>' : "";
- return '<span class="'+className+' product-picture"><img src="./'+file+'.webp" alt="" width="360" height="240" loading="lazy">'+badge+'</span>';
+ const pictureStyle = file.startsWith("glass/") ? "dish-cutout" : "dish-feather";
+ return '<span class="'+className+' product-picture"><img class="'+pictureStyle+'" src="'+file.split("/").at(-1)+'.webp" alt="" loading="lazy">'+badge+'</span>';
 }
 function renderCard(product){
  const prices=product.variants.map(variant=>variant[1]);
- const from=Math.min(...prices)!==Math.max(...prices);
+ const available=prices.length>0;
+ const from=available && Math.min(...prices)!==Math.max(...prices);
+ const price=available
+  ? '<span class="price">'+(from?'<small>от</small> ':'')+money(Math.min(...prices))+'</span>'
+  : '<span class="pending-price">Цена уточняется</span>';
+ const controls=available?'<span class="card-controls" data-card="'+product.id+'"></span>':"";
  return '<article class="food-card"><button class="card-photo" data-product="'+product.id+'" aria-label="Открыть '+product.title+'">'+productVisual(product,"card-visual")+'</button>'+
- '<div class="card-inner"><h3><button class="show-product" data-product="'+product.id+'">'+product.title+'</button></h3><p class="spec">'+spec(product)+'</p>'+
- '<div class="card-bottom"><span class="price">'+(from?'<small>от</small> ':'')+money(Math.min(...prices))+'</span><span class="card-controls" data-card="'+product.id+'"></span></div></div></article>';
-}
-function sectionCover(category){
- if(!category.cover)return "";
- return '<figure class="section-cover"><img alt="" src="./'+category.cover+'.webp" loading="lazy"><figcaption>Общее фото раздела из меню</figcaption></figure>';
+ '<div class="card-inner"><h3><button class="show-product" data-product="'+product.id+'">'+product.title+'</button></h3>'+
+ (available?'<p class="spec">'+spec(product)+'</p>':"")+'<div class="card-bottom">'+price+controls+'</div></div></article>';
 }
 $("#browse-links").innerHTML=categories.map(c=>'<a href="#'+c.id+'">'+icon(c.icon)+c.title+'</a>').join("");
 $("#categories").innerHTML=categories.map((c,i)=>'<a href="#'+c.id+'" data-cat="'+c.id+'" class="'+(i===0?"active":"")+'">'+icon(c.icon)+c.title+'</a>').join("");
 $("#sections").innerHTML=categories.map(c=>{
  const items=products.filter(p=>p.group===c.id);
- return '<section class="menu-section" id="'+c.id+'"><div class="section-head"><h2>'+c.title+'</h2><span class="number">'+items.length+'</span></div><p class="section-note">'+(c.note||sourceNote)+'</p>'+sectionCover(c)+'<div class="cards '+c.id+'">'+items.map(renderCard).join("")+'</div></section>';
+ return '<section class="menu-section" id="'+c.id+'"><div class="section-head"><h2>'+c.title+'</h2><span class="number">'+items.length+'</span></div><p class="section-note">'+(c.note||sourceNote)+'</p><div class="cards '+c.id+'">'+items.map(renderCard).join("")+'</div></section>';
 }).join("");
 function step(kind,n,key=""){
  const label={detail:"Количество блюда",cart:"Количество в корзине",quick:"Количество в меню"}[kind];
@@ -172,6 +179,11 @@ function showCart(){
  restoreComment();
 }
 function productModal(p){
+ if(p.variants.length===0){
+  current=null;
+  show("product",productVisual(p,"detail-photo")+'<div class="dialog-content"><h2 id="sheet-title">'+p.title+'</h2><p>Цена уточняется</p><p class="detail-source">'+(details[p.id]?.note||'Позиция пока недоступна.')+'</p></div>');
+  return;
+ }
  current={id:p.id,v:0,qty:1,removed:[]};
  const d=details[p.id]||{};
  const opts=p.variants.map(([name,price],i)=>'<label class="choice"><input type="radio" name="portion" value="'+i+'" '+(!i?"checked":"")+'><span>'+name+' · '+money(price)+'</span></label>').join("");

@@ -3,13 +3,13 @@
 const categories = [
   {id:"burgers", title:"Бургеры", icon:"burger", note:"По скриншоту клиента. Цены требуют подтверждения."},
   {id:"snacks", title:"Закуски", icon:"fries"},
-  {id:"sandwiches", title:"Сэндвичи", icon:"toast", cover:"sandwiches"},
-  {id:"streetfood", title:"Стритфуд", icon:"street", cover:"streetfood"},
-  {id:"hotdogs", title:"Хот-доги", icon:"dog", cover:"hotdogs"},
-  {id:"coffee", title:"Кофе", icon:"coffee", cover:"coffee"},
-  {id:"signature-coffee", title:"Фирменное кофе", icon:"coffee", cover:"signature-coffee"},
-  {id:"lemonades", title:"Лимонады", icon:"drink", cover:"lemonades"},
-  {id:"teas", title:"Авторские чаи", icon:"tea", cover:"berry-tea"},
+  {id:"sandwiches", title:"Сэндвичи", icon:"toast"},
+  {id:"streetfood", title:"Стритфуд", icon:"street"},
+  {id:"hotdogs", title:"Хот-доги", icon:"dog"},
+  {id:"coffee", title:"Кофе", icon:"coffee"},
+  {id:"signature-coffee", title:"Фирменное кофе", icon:"coffee"},
+  {id:"lemonades", title:"Лимонады", icon:"drink"},
+  {id:"teas", title:"Авторские чаи", icon:"tea"},
   {id:"shakes", title:"Молочные коктейли", icon:"drink"}
 ];
 
@@ -46,7 +46,8 @@ const menu = {
   streetfood: [
     ["sausage-street", "Стритфуд с сосиской", serving(160)],
     ["ham-street", "Стритфуд с ветчиной", serving(180)],
-    ["corn-street", "Стритфуд с кукурузой", serving(200)]
+    ["corn-street", "Стритфуд с кукурузой", serving(200)],
+    ["corndogs", "Корндоги на палочках", []]
   ],
   hotdogs: [
     ["danish", "Датский хот-дог", serving(170)],
@@ -79,7 +80,7 @@ const menu = {
     ["honeymoon", "Медовый месяц", lemonade()]
   ],
   teas: [
-    ["sea-buckthorn-tea", "Облепиховый чай", tea(), "sea-buckthorn-tea"],
+    ["sea-buckthorn-tea", "Облепиховый чай", tea()],
     ["strawberry-tea", "Клубничный чай", tea()],
     ["mulled-tea", "Глинтвейн", tea(130,170)],
     ["raspberry-ginger-tea", "Малина-Имбирь", tea()],
@@ -91,8 +92,8 @@ const menu = {
   shakes: [
     ["classic-shake", "Классический молочный коктейль", shake(150)],
     ["strawberry-shake", "Клубничный молочный коктейль", shake()],
-    ["chocolate-shake", "Шоколадный молочный коктейль", shake(), "chocolate-shake"],
-    ["banana-shake", "Банановый молочный коктейль", shake(), "banana-shake"]
+    ["chocolate-shake", "Шоколадный молочный коктейль", shake()],
+    ["banana-shake", "Банановый молочный коктейль", shake()]
   ]
 };
 
@@ -107,6 +108,7 @@ const details = {
   rings: {composition:"Лук. Полный состав уточняется."},
   fries: {note:potatoNote},
   wedges: {note:potatoNote},
+  corndogs: {note:"Наличие уточняется."},
   "ham-toast": {composition:"Бекон указан на новом листе меню. Остальные ингредиенты уточняются."},
   "corn-dog": {composition:"Кукуруза. Полный состав уточняется.", note:"180 ₽ по листу меню. Скидка, показанная на старом скриншоте, в демо не применяется."},
   "bacon-dog": {composition:"Сыр, бекон. Остальные ингредиенты уточняются.", extras:["сыр","бекон"]},

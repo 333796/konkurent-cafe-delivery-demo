@@ -37,7 +37,7 @@
 .venue { color: var(--berry); }
 .checks { background: repeating-conic-gradient(currentColor 0 25%,transparent 0 50%) 0 0/10px 10px; }
 .hero-copy p { color: #e0d5e0; max-width: 23rem; }
-.hero-image { align-self: stretch; background: #efb6cc url('./streetfood.webp') center / cover no-repeat; min-height: 280px; }
+.hero-image { align-self: stretch; min-height: 280px; }
 .menu-link {
   display: inline-flex;
   background: var(--pink);
@@ -56,7 +56,7 @@
 .browse-links a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; text-decoration: none; border-radius: 6px; background: var(--paper); font-weight: 700; font-size: 14px; }
 .browse-links .ico { width: 16px; height: 16px; color: var(--berry); }
 .spotlight { display: grid; grid-template-columns: 116px 1fr; gap: 14px; background: #342044; overflow: hidden; align-items: center; }
-.spotlight img { width: 100%; height: 100%; min-height: 112px; object-fit: cover; }
+
 .spotlight>div { padding: 12px 10px 12px 0; }
 .spotlight-tag { color: var(--berry); font-weight: 800; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 5px; }
 .spotlight-price { color: var(--muted); font-size: 13px; margin-top: 4px; }
@@ -64,7 +64,7 @@
 
 nav a { border-radius: 8px; }
 .food-card { border-radius: 12px; }
-.card-photo { background: var(--surface-raised); }
+.card-photo { background: var(--surface); }
 .add { background: var(--pink); color: var(--action-ink); border-radius: 8px; }
 .card-controls { display: inline-flex; }
 .card-controls .step { background: var(--lightpink); border-radius: 8px; gap: 0; }
@@ -102,7 +102,7 @@ dialog[data-view="cart"], dialog[data-view="checkout"], dialog[data-view="done"]
   .hero { grid-template-columns: minmax(0,1.28fr) minmax(0,1fr); margin: 11px 0 8px; border-radius: 13px; }
   .hero-copy { padding: 17px 0 17px 13px; }
   .hero h1 { font-size: clamp(33px,8.8vw,53px); margin: 9px 0 8px; }
-  .hero-image { min-height: 0; background: #efb6cc url('./sandwiches.webp') 45% center / cover no-repeat; }
+  .hero-image { min-height: 0; }
   .hero-copy p { font-size: 12px; line-height: 1.24; padding-right: 7px; }
   .menu-link { margin-top: 12px; font-size: 13px; padding: 7px 9px; }
   .overview { grid-template-columns: 1fr; gap: 7px; margin: 0 0 9px; }
@@ -112,7 +112,7 @@ dialog[data-view="cart"], dialog[data-view="checkout"], dialog[data-view="done"]
   .browse-links a { padding: 4px 6px; font-size: 12px; }
   .browse-links .ico { width: 13px; height: 13px; }
   .spotlight { grid-template-columns: 77px 1fr; gap: 9px; }
-  .spotlight img { min-height: 86px; }
+
   .spotlight>div { padding: 7px 8px 7px 0; }
   .spotlight-tag { font-size: 10px; margin-bottom: 3px; }
   .card-controls .step button { width: 22px; height: 31px; }
@@ -130,23 +130,9 @@ dialog[data-view="cart"], dialog[data-view="checkout"], dialog[data-view="done"]
   font-size: 10px; line-height: 1.2;
 }
 .spotlight .spotlight-art { align-self: stretch; padding: 0; overflow: hidden; }
-.spotlight-art img { object-fit: cover; }
-.section-cover {
-  position: relative; display: flex; align-items: center; justify-content: center;
-  height: clamp(102px, 14vw, 156px); margin: 0 0 12px; border-radius: 11px;
-  overflow: hidden; background: linear-gradient(110deg, #f7cfdf, #f4e5e4 55%, #f2cbda);
-}
-.section-cover img { display: block; max-width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-.section-cover figcaption {
-  position: absolute; bottom: 6px; left: 6px;
-  background: #281635; color: #ffe3f1; padding: 4px 6px; border-radius: 4px;
-  font-size: 11px; line-height: 1.2;
-}
 .product-placeholder { display: grid; place-items: center; }
 .card-visual { width: 100%; height: 100%; }
-.product-picture { background: #f8dde7; }
-.product-picture img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.product-placeholder { align-content: center; gap: 4px; background: var(--surface-raised); color: var(--muted); }
+.product-placeholder { align-content: center; gap: 4px; background: var(--surface); color: var(--muted); }
 .product-placeholder .ico { width: 28px; height: 28px; opacity: .85; }
 .product-placeholder span { font-size: 11px; }
 .detail-photo.product-picture { min-height: 135px; }
@@ -161,13 +147,48 @@ nav a.active { color: var(--action-ink); }
 .price, .sum { color: #fffafc; }
 .step { background: var(--surface-raised); }
 .receipt-foot { border-color: var(--line); }
-.detail-photo.product-placeholder { background: var(--surface-raised); }
+.detail-photo.product-placeholder { background: var(--surface); }
 button:focus-visible, a:focus-visible, input:focus-visible,
 .choice input:focus-visible+span { outline-color: #ffb3d8; }
 .mobile-cart .count { background: var(--action-ink); color: #fff7fb; }
-.product-picture { display: block; position: relative; overflow: hidden; }
+
 .illustration-tag {
   position: absolute; bottom: 5px; left: 5px; padding: 3px 6px;
   border-radius: 4px; color: #fff5fa; background: #26142f;
   font: 700 11px/1.25 Arial, Helvetica, sans-serif;
+}
+
+.product-picture, .hero-image picture, .spotlight-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: transparent;
+}
+.hero-image picture { position: absolute; inset: 0; padding: 12px 15px 18px; }
+.product-picture img, .hero-image img, .spotlight-art img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.card-photo img { transition: transform .22s ease; }
+img.dish-feather {
+  mask-image: radial-gradient(ellipse closest-side, black 74%, #000c 84%, #0005 93%, transparent);
+}
+.product-picture img.dish-cutout { max-height: 96%; }
+.spotlight .spotlight-art { min-height: 100px; }
+.pending-price { color: var(--berry); font-size: 14px; font-weight: 700; }
+@media (max-width: 600px) {
+  .hero-image picture { padding: 4px 3px 10px; }
+  .spotlight .spotlight-art { min-height: 86px; }
+}
+.spotlight-art img { position: absolute; inset: 0; margin: auto; }
+img.dish-cutout {
+  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent),
+    linear-gradient(to bottom, transparent, black 3%, black 97%, transparent);
+  mask-composite: intersect;
 }
