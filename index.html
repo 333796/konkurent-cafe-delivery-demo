@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#20132c"><meta name="robots" content="noindex,nofollow">
+<title>Конкурент кафе</title>
+<meta name="description" content="Демонстрационное меню «Конкурент кафе» в Стерлитамаке.">
+<meta property="og:title" content="Конкурент кафе">
+<meta property="og:description" content="Меню кафе в Стерлитамаке и демо-корзина.">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="reference.css"><script defer src="catalog.js"></script><script defer src="app.js"></script>
+</head><body>
+<header class="top"><div class="shell top-inner"><a class="brand" href="#top" aria-label="Конкурент кафе, в начало"><span data-icon="mark"></span><strong>Конкурент кафе</strong></a><button class="header-cart" data-action="cart" aria-label="Открыть корзину"><span data-icon="bag"></span><span class="cart-label">Корзина</span><b class="count">0</b></button></div></header>
+<main class="shell" id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <div class="venue"><i class="checks"></i> Стерлитамак</div>
+    <h1 id="hero-title">Меню<br>доставки</h1>
+    <p>Бургеры, горячие закуски, кофе и лимонады.</p>
+    <a class="menu-link" href="#menu">Открыть меню</a>
+  </div>
+  <div class="hero-image"><span>Фото из меню</span></div>
+</section>
+<div class="overview">
+  <section class="browse" aria-labelledby="browse-title">
+    <h2 id="browse-title">С чего начнём?</h2>
+    <div class="browse-links" id="browse-links"></div>
+  </section>
+  <article class="spotlight">
+    <div class="spotlight-art"><img src="./corn-dog.webp" alt=""><span>Иллюстрация</span></div>
+    <div><p class="spotlight-tag">Позиция из промо</p><h2>Хот-дог с кукурузой</h2>
+    <p class="spotlight-price"><strong>180 ₽</strong> по листу меню</p>
+    <button class="text-button" data-product="corn-dog">Подробнее о цене</button></div>
+  </article>
+</div>
+<div class="layout" id="menu"><div class="menu-column">
+<nav id="categories" aria-label="Категории меню"></nav><div id="sections"></div>
+</div><aside class="cart-aside" aria-label="Корзина"><div class="receipt" id="aside-content"></div></aside></div>
+<section class="about"><h2>О заведении</h2><p>Конкурент кафе · Стерлитамак, ул. Комсомольская, 9Е</p></section>
+<footer><strong>Конкурент кафе</strong><span>Демонстрационный каталог · Фото из меню и иллюстрации</span><a href="https://yandex.com/maps/org/konkurent/144700544705/menu/" target="_blank" rel="noopener noreferrer">Яндекс Карты</a></footer>
+</main>
+<button class="mobile-cart" data-action="cart" hidden><span data-icon="bag"></span><span>Корзина <b class="count">0</b></span><strong id="bar-total"></strong></button>
+<dialog id="sheet" aria-labelledby="sheet-title"><button class="close" data-action="close" aria-label="Закрыть">×</button><div id="sheet-body"></div></dialog><p id="status" role="status" class="sr"></p>
+</body></html>
