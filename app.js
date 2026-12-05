@@ -17,7 +17,6 @@ for(const el of document.querySelectorAll("[data-icon]")) el.innerHTML=icon(el.d
 const money = amount => new Intl.NumberFormat("ru-RU").format(amount)+" ₽";
 const byId = new Map(products.map(p=>[p.id,p]));
 const storageKey="konkurent-cafe-pages-demo-cart-v1";
-const sourceNote="Цены по предоставленному листу меню.";
 const categoryById=new Map(categories.map(category=>[category.id,category]));
 const sheet=$("#sheet"),body=$("#sheet-body");
 let cart=[], current=null, view="", focusOrigin=null;
@@ -121,7 +120,7 @@ $("#browse-links").innerHTML=categories.map(c=>'<a href="#'+c.id+'">'+icon(c.ico
 $("#categories").innerHTML=categories.map((c,i)=>'<a href="#'+c.id+'" data-cat="'+c.id+'" class="'+(i===0?"active":"")+'">'+icon(c.icon)+c.title+'</a>').join("");
 $("#sections").innerHTML=categories.map(c=>{
  const items=products.filter(p=>p.group===c.id);
- return '<section class="menu-section" id="'+c.id+'"><div class="section-head"><h2>'+c.title+'</h2><span class="number">'+items.length+'</span></div><p class="section-note">'+(c.note||sourceNote)+'</p><div class="cards '+c.id+'">'+items.map(renderCard).join("")+'</div></section>';
+ return '<section class="menu-section" id="'+c.id+'"><div class="section-head"><h2>'+c.title+'</h2><span class="number">'+items.length+'</span></div>'+(c.note?'<p class="section-note">'+c.note+'</p>':'')+'<div class="cards '+c.id+'">'+items.map(renderCard).join("")+'</div></section>';
 }).join("");
 function step(kind,n,key=""){
  const label={detail:"Количество блюда",cart:"Количество в корзине",quick:"Количество в меню"}[kind];
@@ -188,10 +187,10 @@ function productModal(p){
  const d=details[p.id]||{};
  const opts=p.variants.map(([name,price],i)=>'<label class="choice"><input type="radio" name="portion" value="'+i+'" '+(!i?"checked":"")+'><span>'+name+' · '+money(price)+'</span></label>').join("");
  const extras=(d.extras||[]).map(name=>'<label class="choice"><input type="checkbox" name="removed" value="'+name+'"><span>Без '+({сыр:"сыра",бекон:"бекона"}[name]||name)+'</span></label>').join("");
- const info=categoryById.get(p.group).note||sourceNote;
+ const info=d.note||categoryById.get(p.group).note;
  const comp=d.composition||"Полный состав пока уточняется.";
  show("product",productVisual(p,"detail-photo")+'<div class="dialog-content"><h2 id="sheet-title">'+p.title+'</h2><p>'+(d.description||spec(p))+'</p><p><strong>Состав.</strong> '+comp+'</p>'+(p.variants.length>1?'<fieldset><legend>'+(d.variantLabel||(p.variants[0][0].endsWith(" мл")?"Объём":"Порция"))+'</legend><div class="options">'+opts+'</div></fieldset>':'')+
- (extras?'<fieldset><legend>Изменить состав в демо</legend><div class="options">'+extras+'</div></fieldset>':'')+'<p class="detail-source">'+(d.note||info)+'</p><div class="detail-actions" id="product-actions"></div></div>');
+ (extras?'<fieldset><legend>Изменить состав в демо</legend><div class="options">'+extras+'</div></fieldset>':'')+(info?'<p class="detail-source">'+info+'</p>':'')+'<div class="detail-actions" id="product-actions"></div></div>');
  updateActions();
 }
 function updateActions(){
